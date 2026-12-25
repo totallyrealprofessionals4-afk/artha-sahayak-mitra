@@ -1,0 +1,227 @@
+export type Lang = "en" | "hi" | "bn";
+
+export const LANGS: { code: Lang; label: string; sub: string; locale: string }[] = [
+  { code: "bn", label: "বাংলা", sub: "Bengali", locale: "bn-IN" },
+  { code: "en", label: "English", sub: "English", locale: "en-IN" },
+  { code: "hi", label: "हिंदी", sub: "Hindi", locale: "hi-IN" },
+];
+
+/** Languages a visitor can choose. Marathi and Kashmiri screens reuse Hindi text; the assistant answers in the chosen language. */
+export type AppLang = Lang | "mr" | "ks";
+
+export const APP_LANGS: { code: AppLang; label: string; sub: string }[] = [
+  ...LANGS.map(({ code, label, sub }) => ({ code, label, sub })),
+  { code: "mr", label: "मराठी", sub: "Marathi" },
+  { code: "ks", label: "کٲشُر", sub: "Kashmiri" },
+];
+
+export const isAppLang = (v: unknown): v is AppLang =>
+  v === "en" || v === "hi" || v === "bn" || v === "mr" || v === "ks";
+
+/** Screen text language for a chosen language: Marathi and Kashmiri fall back to Hindi. */
+export const contentLang = (l: AppLang): Lang => (l === "mr" || l === "ks" ? "hi" : l);
+
+export const LANG_NAME: Record<Lang, string> = {
+  en: "English",
+  hi: "Hindi",
+  bn: "Bengali",
+};
+
+type Dict = Record<string, string>;
+
+const en = {
+  appName: "Artha Sahayak",
+  tagline: "Your simple money helper",
+  chooseLanguage: "Choose your language",
+  chat: "Talk",
+  schemes: "Schemes",
+  lessons: "Learn",
+  settings: "Settings",
+  newChat: "New chat",
+  startOver: "Start over",
+  yourChats: "Your chats",
+  askSomething: "Type your question here",
+  send: "Send",
+  speak: "Listen",
+  stop: "Stop",
+  mic: "Speak your question",
+  listening: "Listening… please speak",
+  translate: "Translate",
+  showOriginal: "Show original",
+  thinking: "Thinking…",
+  emptyChatTitle: "Ask me anything about money",
+  emptyChatBody: "Saving, bank accounts, pensions, government help — ask in your own words.",
+  disclaimer:
+    "Artha Sahayak is an independent educational project, not a government app. It does not represent or have an affiliation with any government entity. This helper gives general guidance only, not legal or financial advice. Please confirm details at your nearest bank or government office. Never share your Aadhaar number, bank account number, OTP or passwords here.",
+  autoplay: "Read replies out loud automatically",
+  language: "Language",
+  deleteChat: "Delete",
+  noChats: "No chats yet",
+  checkQualify: "Check if I qualify",
+  eligibility: "Who can get it",
+  documents: "Papers needed",
+  steps: "How to apply",
+  whatIsIt: "What is it",
+  share: "Share on WhatsApp",
+  download: "Download checklist",
+  askInChat: "Ask about this",
+  age: "Your age",
+  income: "Monthly family income",
+  gender: "Gender",
+  occupation: "What do you do",
+  female: "Woman / Girl",
+  male: "Man / Boy",
+  other: "Other",
+  showResults: "Show my schemes",
+  matches: "Schemes that may fit you",
+  noMatches: "No clear match. Please ask in chat or visit your local office.",
+  reset: "Start again",
+  lessonsTitle: "Small money lessons",
+  schemesTitle: "Government schemes",
+  back: "Back",
+  student: "Student",
+  homemaker: "Housewife",
+  worker: "Daily wage / worker",
+  unemployed: "Not working",
+  retired: "Retired / elderly",
+  quizIntro: "Answer 4 easy questions.",
+  changeLanguage: "Change language",
+  errorTitle: "Could not get an answer",
+  errorBody: "Please check your internet and try again.",
+  voiceUnsupported: "Voice typing is not available on this phone. Please type instead.",
+};
+
+const hi: Dict = {
+  appName: "अर्थ सहायक",
+  tagline: "आपका आसान पैसा साथी",
+  chooseLanguage: "अपनी भाषा चुनें",
+  chat: "बात करें",
+  schemes: "योजनाएँ",
+  lessons: "सीखें",
+  settings: "सेटिंग",
+  newChat: "नई बात",
+  startOver: "फिर से शुरू करें",
+  yourChats: "आपकी बातचीत",
+  askSomething: "अपना सवाल यहाँ लिखें",
+  send: "भेजें",
+  speak: "सुनें",
+  stop: "रोकें",
+  mic: "बोलकर पूछें",
+  listening: "सुन रहे हैं… बोलिए",
+  translate: "अनुवाद करें",
+  showOriginal: "पहले वाला दिखाएँ",
+  thinking: "सोच रहे हैं…",
+  emptyChatTitle: "पैसे के बारे में कुछ भी पूछें",
+  emptyChatBody: "बचत, बैंक खाता, पेंशन, सरकारी मदद — अपनी भाषा में पूछें।",
+  disclaimer:
+    "अर्थ सहायक एक स्वतंत्र शैक्षिक परियोजना है, सरकारी ऐप नहीं। यह किसी सरकारी संस्था का प्रतिनिधित्व नहीं करता और उससे संबद्ध नहीं है। यह सहायक सिर्फ सामान्य जानकारी देता है, कानूनी या वित्तीय सलाह नहीं। पूरी जानकारी अपने बैंक या सरकारी दफ्तर से जरूर पक्की करें। अपना आधार नंबर, बैंक खाता नंबर, OTP या पासवर्ड यहाँ कभी न लिखें।",
+  autoplay: "जवाब अपने आप बोलकर सुनाएँ",
+  language: "भाषा",
+  deleteChat: "हटाएँ",
+  noChats: "अभी कोई बातचीत नहीं",
+  checkQualify: "देखें मुझे मिलेगा या नहीं",
+  eligibility: "किसे मिलेगा",
+  documents: "कौन से कागज चाहिए",
+  steps: "कैसे आवेदन करें",
+  whatIsIt: "यह क्या है",
+  share: "व्हाट्सएप पर भेजें",
+  download: "कागजों की सूची डाउनलोड करें",
+  askInChat: "इसके बारे में पूछें",
+  age: "आपकी उम्र",
+  income: "घर की महीने की आमदनी",
+  gender: "लिंग",
+  occupation: "आप क्या करती/करते हैं",
+  female: "महिला / लड़की",
+  male: "पुरुष / लड़का",
+  other: "अन्य",
+  showResults: "मेरी योजनाएँ दिखाएँ",
+  matches: "ये योजनाएँ आपके लिए हो सकती हैं",
+  noMatches: "साफ मेल नहीं मिला। चैट में पूछें या पास के दफ्तर जाएँ।",
+  reset: "फिर से भरें",
+  lessonsTitle: "पैसे के छोटे पाठ",
+  schemesTitle: "सरकारी योजनाएँ",
+  back: "वापस",
+  student: "पढ़ाई करती/करता हूँ",
+  homemaker: "घर संभालती/संभालता हूँ",
+  worker: "मजदूरी / काम",
+  unemployed: "काम नहीं करती/करता",
+  retired: "बुजुर्ग / काम छोड़ चुके",
+  quizIntro: "4 आसान सवालों के जवाब दें।",
+  changeLanguage: "भाषा बदलें",
+  errorTitle: "जवाब नहीं मिल पाया",
+  errorBody: "कृपया इंटरनेट देखें और फिर कोशिश करें।",
+  voiceUnsupported: "इस फोन में बोलकर लिखना नहीं चलता। कृपया लिखकर पूछें।",
+};
+
+const bn: Dict = {
+  appName: "অর্থ সহায়ক",
+  tagline: "আপনার সহজ টাকার সঙ্গী",
+  chooseLanguage: "আপনার ভাষা বাছুন",
+  chat: "কথা বলুন",
+  schemes: "প্রকল্প",
+  lessons: "শিখুন",
+  settings: "সেটিং",
+  newChat: "নতুন কথা",
+  startOver: "আবার শুরু করুন",
+  yourChats: "আপনার কথাবার্তা",
+  askSomething: "আপনার প্রশ্ন এখানে লিখুন",
+  send: "পাঠান",
+  speak: "শুনুন",
+  stop: "থামান",
+  mic: "বলে জিজ্ঞাসা করুন",
+  listening: "শুনছি… বলুন",
+  translate: "অনুবাদ করুন",
+  showOriginal: "আগেরটা দেখান",
+  thinking: "ভাবছি…",
+  emptyChatTitle: "টাকা নিয়ে যা খুশি জিজ্ঞাসা করুন",
+  emptyChatBody: "সঞ্চয়, ব্যাঙ্ক অ্যাকাউন্ট, পেনশন, সরকারি সাহায্য — নিজের ভাষায় বলুন।",
+  disclaimer:
+    "অর্থ সহায়ক একটি স্বাধীন শিক্ষামূলক উদ্যোগ, সরকারি অ্যাপ নয়। এটি কোনও সরকারি সংস্থার প্রতিনিধিত্ব করে না এবং তার সঙ্গে যুক্ত নয়। এই সহায়ক শুধু সাধারণ তথ্য দেয়, আইনি বা আর্থিক পরামর্শ নয়। বিস্তারিত আপনার কাছের ব্যাঙ্ক বা সরকারি অফিসে যাচাই করে নিন। আধার নম্বর, ব্যাঙ্ক অ্যাকাউন্ট নম্বর, OTP বা পাসওয়ার্ড এখানে কখনও লিখবেন না।",
+  autoplay: "উত্তর নিজে থেকে পড়ে শোনাও",
+  language: "ভাষা",
+  deleteChat: "মুছুন",
+  noChats: "এখনও কোনও কথা নেই",
+  checkQualify: "আমি পাব কিনা দেখুন",
+  eligibility: "কারা পাবেন",
+  documents: "কী কাগজ লাগবে",
+  steps: "কীভাবে আবেদন করবেন",
+  whatIsIt: "এটি কী",
+  share: "হোয়াটসঅ্যাপে পাঠান",
+  download: "কাগজের তালিকা নামান",
+  askInChat: "এই বিষয়ে জিজ্ঞাসা করুন",
+  age: "আপনার বয়স",
+  income: "মাসে সংসারের আয়",
+  gender: "লিঙ্গ",
+  occupation: "আপনি কী করেন",
+  female: "মহিলা / মেয়ে",
+  male: "পুরুষ / ছেলে",
+  other: "অন্য",
+  showResults: "আমার প্রকল্প দেখান",
+  matches: "এই প্রকল্পগুলি আপনার জন্য হতে পারে",
+  noMatches: "স্পষ্ট মিল পাওয়া যায়নি। চ্যাটে জিজ্ঞাসা করুন বা কাছের অফিসে যান।",
+  reset: "আবার শুরু",
+  lessonsTitle: "টাকার ছোট পাঠ",
+  schemesTitle: "সরকারি প্রকল্প",
+  back: "পিছনে",
+  student: "পড়াশোনা করি",
+  homemaker: "ঘর সামলাই",
+  worker: "দিনমজুর / কাজ করি",
+  unemployed: "কাজ করি না",
+  retired: "বয়স্ক / অবসর",
+  quizIntro: "৪টি সহজ প্রশ্নের উত্তর দিন।",
+  changeLanguage: "ভাষা বদলান",
+  errorTitle: "উত্তর পাওয়া গেল না",
+  errorBody: "ইন্টারনেট দেখে আবার চেষ্টা করুন।",
+  voiceUnsupported: "এই ফোনে বলে লেখা যায় না। অনুগ্রহ করে লিখে জিজ্ঞাসা করুন।",
+};
+
+const dicts: Record<Lang, Dict> = { en, hi, bn };
+
+export type TKey = keyof typeof en;
+
+export function t(lang: Lang, key: TKey): string {
+  return dicts[lang][key] ?? en[key] ?? String(key);
+}
+
+export type Tri = { en: string; hi: string; bn: string };
+export const pick = <T>(v: Record<Lang, T>, lang: Lang): T => v[lang];

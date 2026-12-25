@@ -1,0 +1,473 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design tokens. :root holds the values, @theme inline turns them into utilities (bg-primary, text-terracotta…).
+ * The look comes from kantha, Bengal's running-stitch quilting: see the "Kantha" block below and AGENTS.md.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-structure: var(--structure);
+  --color-structure-foreground: var(--structure-foreground);
+  --color-terracotta: var(--terracotta);
+  --color-marigold: var(--marigold);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  /* The phone's own fonts: nothing to download, and good Bengali and Hindi on every platform.
+     Keep this list short. Each extra name is searched for Bengali letters and slows the first layout. */
+  --font-sans: system-ui, sans-serif;
+  --font-display: "Anek", system-ui, sans-serif;
+}
+
+:root {
+  /* Surfaces: canvas, raised (card), quiet (secondary), selected (accent), cloth (structure). */
+  --radius: 0.625rem;
+  --background: #fffefa;
+  --foreground: #172825;
+  --card: #ffffff;
+  --card-foreground: #172825;
+  --popover: #ffffff;
+  --popover-foreground: #172825;
+  --primary: #0d5954;
+  --primary-foreground: #fffefa;
+  --secondary: #f3f1e8;
+  --secondary-foreground: #172825;
+  --muted: #f3f1e8;
+  --muted-foreground: #50605c;
+  --accent: #dfeae3;
+  --accent-foreground: #073b3a;
+  --destructive: #a5281f;
+  --destructive-foreground: #fffefa;
+  --border: #d9ddd3;
+  --input: #8a9993;
+  --ring: #147d72;
+  --success: #1c6b45;
+  --success-foreground: #fffefa;
+  --structure: #073b3a;
+  --structure-foreground: #fffefa;
+  --terracotta: #a8472c;
+  --marigold: #e8ab3d;
+  --warning: #fbeecb;
+  --warning-foreground: #4b3208;
+  --chart-1: #0d5954;
+  --chart-2: #d9694a;
+  --chart-3: #e8ab3d;
+  --chart-4: #45a69d;
+  --chart-5: #8c2d2c;
+  --sidebar: #f3f1e8;
+  --sidebar-foreground: #172825;
+  --sidebar-primary: #0d5954;
+  --sidebar-primary-foreground: #fffefa;
+  --sidebar-accent: #dfeae3;
+  --sidebar-accent-foreground: #073b3a;
+  --sidebar-border: #d9ddd3;
+  --sidebar-ring: #147d72;
+  --ease: cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+/* The other four cloths. Bengal teal is the :root above. Thread colours are in src/lib/themes.ts. */
+html[data-theme="sand"] {
+  --background: #fffdf8; --primary: #2b3f70; --secondary: #f8f0e2; --muted: #f8f0e2; --accent: #f5e8d2; --accent-foreground: #24345b;
+  --foreground: #242b38; --card-foreground: #242b38; --muted-foreground: #5a5f6c; --border: #e4d9c5; --input: #95907f; --ring: #3f5ea6;
+  --structure: #24345b; --terracotta: #93500a; --marigold: #e8b04a;
+}
+html[data-theme="aurora"] {
+  --background: #fdfeff; --primary: #1d5490; --secondary: #eef3f9; --muted: #eef3f9; --accent: #e2edf8; --accent-foreground: #101c35;
+  --foreground: #141d30; --card-foreground: #141d30; --muted-foreground: #54607a; --border: #d3deea; --input: #8593aa; --ring: #2663a8;
+  --structure: #101c35; --terracotta: #5747a6; --marigold: #7fd4e2;
+}
+html[data-theme="deccan"] {
+  --background: #fffdf9; --primary: #8a3b26; --secondary: #f8efe2; --muted: #f8efe2; --accent: #f4e5d2; --accent-foreground: #4a1d14;
+  --foreground: #2a2f30; --card-foreground: #2a2f30; --muted-foreground: #615c54; --border: #e6d9c7; --input: #9b8f80; --ring: #ae523a;
+  --structure: #7f3422; --terracotta: #56643f; --marigold: #f0b860;
+}
+html[data-theme="mist"] {
+  --background: #fdfefe; --primary: #24506b; --secondary: #eef3f4; --muted: #eef3f4; --accent: #e0eaee; --accent-foreground: #24445a;
+  --foreground: #1c2b35; --card-foreground: #1c2b35; --muted-foreground: #546570; --border: #d2dde1; --input: #84969f; --ring: #3d7796;
+  --structure: #24445a; --terracotta: #7d4a72; --marigold: #e0b35c;
+}
+
+/* Headings only. One weight per script, and a phone downloads only the script on screen. */
+@font-face { font-family: "Anek"; font-weight: 700; font-display: swap; src: url("./assets/fonts/anek-bangla-700.woff2") format("woff2"); unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0-1CF9, U+200C-200D, U+25CC; }
+@font-face { font-family: "Anek"; font-weight: 700; font-display: swap; src: url("./assets/fonts/anek-rupee-700.woff2") format("woff2"); unicode-range: U+20B9; }
+@font-face { font-family: "Anek"; font-weight: 700; font-display: swap; src: url("./assets/fonts/anek-devanagari-700.woff2") format("woff2"); unicode-range: U+0900-0950, U+0953-0963, U+0966-097F, U+A8E0-A8FF; }
+@font-face { font-family: "Anek"; font-weight: 700; font-display: swap; src: url("./assets/fonts/anek-latin-700.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+2000-200B, U+2010-206F, U+20AC, U+2122; }
+
+@layer base {
+  html[data-big-text] { font-size: 118.75%; }
+  html[data-big-text="xl"] { font-size: 137.5%; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 700; }
+
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  /* Set for a moment by the script in __root.tsx when a saved language differs from the served one. */
+  html[data-lang-pending] body {
+    visibility: hidden;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3 {
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+  :where(a, button, input, select, textarea, summary):focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #apply-pack,
+  #apply-pack * {
+    visibility: visible;
+  }
+  #apply-pack {
+    position: absolute;
+    inset: 0;
+  }
+}
+
+/* Kantha: a running stitch is the one decorative line on the site. */
+@layer components {
+  .stitch, .stitch-top::before {
+    --s: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='4'%3E%3Crect x='1' width='11' height='3' rx='1.5'/%3E%3C/svg%3E");
+    display: block; height: 4px; background: currentColor; -webkit-mask: var(--s) repeat-x; mask: var(--s) repeat-x;
+  }
+  .stitch-top { position: relative; }
+  .stitch-top::before { content: ""; position: absolute; inset: 0 0 auto; color: var(--border); }
+  .btn-saffron {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0.5rem 1.4rem;
+    border-radius: 0.625rem; background: var(--marigold); color: #2b1c02; font-weight: 700; font-size: 1.125rem; text-align: center;
+    transition: filter 0.15s, translate 0.12s;
+  }
+  .btn-saffron:hover { filter: brightness(1.08); }
+  .btn-saffron:active { translate: 0 2px; }
+
+  .quilt-words { padding: 1.4rem 1.1rem 1.1rem; }
+  .quilt-words h1 { font-size: clamp(2.2rem, 10.6vw, 3.6rem); line-height: 1.14; }
+  .quilt-lead { margin-top: 0.6rem; font-size: 1.2rem; line-height: 1.5; max-width: 36rem; }
+  .quilt-hear { gap: 0.7rem; margin-top: 1rem; min-height: 3.6rem; font-size: 1.25rem; }
+  .quilt-hear[aria-pressed="true"] { background: var(--structure-foreground); }
+  .quilt-promises { display: grid; gap: 0.45rem; font-size: 1.15rem; font-weight: 600; }
+  .quilt-promises li { display: flex; align-items: center; gap: 0.6rem; }
+  .quilt-call { display: flex; align-items: center; justify-content: center; gap: 0.7rem; margin-top: 1.1rem; min-height: 3.6rem; padding: 0.5rem 1rem; border: 2px solid currentColor; border-radius: 0.625rem; font-size: 1.2rem; font-weight: 700; transition: background-color 0.15s; }
+  .quilt-call:hover { background: rgb(255 255 255 / 0.12); }
+  .quilt-note { margin-top: 0.8rem; font-size: 1rem; opacity: 0.88; }
+  .quilt-second { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; }
+  /* A patch looks pressable: lighter cloth, a sewn edge, and it lifts when touched or read aloud. */
+  .quilt-patch { position: absolute; display: flex; align-items: flex-end; justify-content: center; border: 2px dashed rgb(255 250 240 / 0.45); border-radius: 0.8rem; background: rgb(255 250 240 / 0.085); transition: background-color 0.16s, border-color 0.16s; }
+  .quilt-patch:hover, .quilt-patch:focus-visible { background: rgb(255 250 240 / 0.18); border-color: var(--marigold); }
+  .quilt-patch:active, .quilt-patch[data-reading] { background: rgb(255 250 240 / 0.26); border: 3px solid var(--marigold); }
+  .quilt-label { display: grid; place-items: center; min-height: 2.5em; padding: 0 0.3rem 0.35rem; font-weight: 700; line-height: 1.22; font-size: clamp(1rem, 4.6vw, 1.9rem); text-wrap: balance; }
+  .quilt-1930 { display: flex; align-items: center; justify-content: center; gap: 0.8rem; min-height: 4rem; padding: 0.7rem 1rem; background: #8d1f1c; color: #fff; font-size: 1.2rem; font-weight: 700; line-height: 1.35; }
+  .quilt-1930:hover { background: #a22824; }
+  @media (min-width: 1024px) {
+    /* The words sit on the empty cloth the artwork leaves on its left. */
+    .quilt-hero { container-type: inline-size; }
+    .quilt-words { position: absolute; z-index: 1; left: 5.6cqw; top: 5.6cqw; width: 30cqw; padding: 0; }
+    .quilt-words h1 { font-size: 3.75cqw; line-height: 1.1; }
+    .quilt-lead { font-size: clamp(1rem, 1.3cqw, 1.4rem); margin-top: 1cqw; }
+    .quilt-hear { margin-top: 1.4cqw; min-height: 3.2rem; font-size: clamp(1.05rem, 1.4cqw, 1.4rem); }
+    .quilt-promises { margin-top: 1.5cqw; gap: 0.35cqw; font-size: clamp(1rem, 1.2cqw, 1.25rem); }
+    .quilt-call { display: inline-flex; margin-top: 1.4cqw; min-height: 3rem; font-size: clamp(1rem, 1.2cqw, 1.25rem); }
+    .quilt-note { margin-top: 0.8cqw; }
+    .quilt-label { font-size: clamp(1rem, 1.35cqw, 1.5rem); min-height: 2.4em; }
+    .quilt-below { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 2rem; padding-inline: 5.6cqw; }
+    .quilt-below .quilt-promises { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; margin: 0; }
+    .quilt-below .quilt-call { margin: 0; }
+    .quilt-below .quilt-note { grid-column: 1 / -1; }
+    @media (min-width: 1280px) { .quilt-below { display: none; } }
+  }
+
+  .sheet { margin: auto 0 0; width: 100%; max-width: none; max-height: 86dvh; overflow: auto; border-radius: 1.25rem 1.25rem 0 0; background: var(--card); color: var(--card-foreground); }
+  .sheet::backdrop { background: rgb(3 28 28 / 0.62); }
+  .sheet[open] { animation: sheet-in 0.28s var(--ease); }
+  @keyframes sheet-in { from { translate: 0 40%; opacity: 0; } }
+  @media (min-width: 1024px) {
+    .sheet { margin: 0 0 0 auto; width: 27rem; height: 100dvh; max-height: none; border-radius: 0; }
+    @keyframes sheet-in { from { translate: 30% 0; opacity: 0; } }
+  }
+
+  /* Papers on a desk. A ticked sheet settles flat and gets a cross-stitch. */
+  .paper { position: relative; display: flex; gap: 0.9rem; align-items: center; min-height: 5.5rem; padding: 1rem 1.1rem; background: #fff; border: 1px solid var(--border); border-radius: 3px 14px 3px 3px; box-shadow: 0 1px 0 #cfd4ca, 0 6px 14px -9px rgb(7 59 58 / 0.5); rotate: var(--tilt, 0deg); cursor: pointer; transition: rotate 0.25s var(--ease), background-color 0.2s; }
+  .paper:has(:checked) { rotate: 0deg; background: #eef5ef; }
+  .paper:has(:focus-visible) { outline: 3px solid var(--ring); outline-offset: 2px; }
+  .paper input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+  .paper svg path { stroke-dasharray: 34; stroke-dashoffset: 34; transition: stroke-dashoffset 0.22s var(--ease); }
+  .paper :checked ~ svg path { stroke-dashoffset: 0; }
+  .paper :checked ~ svg path + path { transition-delay: 0.14s; }
+  /* Lets the quilting ripples fade into the cloth instead of stopping at an edge. */
+  .band-art { -webkit-mask: radial-gradient(farthest-side, #000 78%, #0000 100%); mask: radial-gradient(farthest-side, #000 78%, #0000 100%); }
+  .path-line { stroke-dasharray: 13 9; stroke-linecap: round; stroke-width: 4; fill: none; vector-effect: non-scaling-stroke; }
+}
+
+/* Opening, see src/components/intro. Hidden unless the head script switches it on. */
+#intro { display: none; }
+html[data-intro] { background: #073b3a; }
+html[data-intro="on"] { overflow: hidden; }
+html[data-intro="on"] #intro, html[data-intro="out"] #intro { display: block; position: fixed; inset: 0; z-index: 100; user-select: none; -webkit-user-select: none; }
+html[data-intro="on"] #intro { background: #073b3a; }
+html[data-intro="out"] #intro { pointer-events: none; }
+.intro-name { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: #fffaf0; font: 700 clamp(2.4rem, 11vw, 4.5rem)/1.2 "Anek", system-ui, sans-serif; }
+.intro-stop { position: absolute; left: 50%; bottom: calc(6vh + env(safe-area-inset-bottom)); translate: -50% 0; scale: 0; opacity: 0; text-align: center; pointer-events: none; transition: scale 0.16s ease-in, opacity 0.12s; }
+.intro-stop.is-on { scale: 1; opacity: 1; pointer-events: auto; transition: scale 0.45s cubic-bezier(0.2, 1.9, 0.4, 1) 0.9s, opacity 0.2s 0.9s; }
+.intro-stop button { display: grid; place-items: center; width: min(42vw, 11.5rem); aspect-ratio: 1; margin: auto; border-radius: 50%; border: 6px solid #fffaf0; background: #f5b52e; color: #4a1406; font: 700 clamp(2rem, 9vw, 2.9rem)/1 "Anek", system-ui, sans-serif; box-shadow: 0 12px 0 #a86c0a, 0 22px 40px #0008; cursor: pointer; animation: stop-beat 0.62s ease-in-out infinite alternate; }
+.intro-stop button:active { translate: 0 10px; box-shadow: 0 2px 0 #a86c0a, 0 6px 14px #0008; }
+.intro-stop p { width: max-content; max-width: 90vw; margin: 1.5rem auto 0; padding: 0.3rem 0.9rem; border-radius: 6px; background: #000a; color: #fff; font-weight: 600; }
+@keyframes stop-beat { to { scale: 1.09; } }
+html[data-intro="out"] .intro-rise { animation: intro-rise 0.75s cubic-bezier(0.2, 1.7, 0.35, 1) both; animation-delay: calc(0.12s + var(--i, 0) * 0.07s); }
+@keyframes intro-rise { from { opacity: 0; transform: translateY(5rem) scale(0.6) rotate(-6deg); } }
+
+/* Language cloths, see src/components/intro/LanguageCloths.tsx. */
+html[data-pick] { background: #073b3a; }
+html[data-pick="age"] { background: var(--age-from); }
+html:is([data-pick="on"], [data-pick="age"]) { overflow: hidden; }
+html:is([data-pick="on"], [data-pick="age"]) #page { visibility: hidden; }
+#cloths { outline: none; position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; overflow: hidden; color: #fffaf0; background: #073b3a; }
+html[data-pick="out"] #cloths { opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
+/* The woven label a tailor sews in. */
+.cloth-tag { display: flex; align-items: center; justify-content: center; gap: 0.9rem; padding: calc(0.8rem + env(safe-area-inset-top)) 1rem 0.8rem; background: #fffaf0; color: #172825; }
+.cloth-tag h2 { display: grid; font-size: 1.2rem; line-height: 1.42; }
+.cloth-emblem { display: none; }
+.cloth-row { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.cloth { position: relative; flex: 1 1 0; min-height: 0; min-width: 0; overflow: hidden; cursor: pointer; transition: flex-grow 0.62s cubic-bezier(0.7, 0, 0.2, 1), filter 0.2s; }
+.cloth:focus-visible { outline: 4px solid #fffaf0; outline-offset: -10px; }
+.cloth + .cloth::before { content: ""; position: absolute; z-index: 1; inset: 2px 0 auto; height: 4px; background: #fffaf0; opacity: 0.85; --s: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='4'%3E%3Crect x='1' width='11' height='3' rx='1.5'/%3E%3C/svg%3E"); -webkit-mask: var(--s) repeat-x; mask: var(--s) repeat-x; }
+.cloth-face { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: flex; align-items: center; justify-content: center; gap: 1rem; transition: opacity 0.2s; }
+.cloth-face canvas { width: min(46vw, 27dvh, 15rem); }
+.cloth-sub { width: 5.5rem; text-align: left; font-weight: 600; font-size: 1.05rem; }
+#cloths[data-picked] .cloth { flex-grow: 0.0001; }
+#cloths[data-picked] .cloth[data-on] { flex-grow: 1; }
+#cloths[data-picked] .cloth-face { opacity: 0; }
+#cloths[data-picked] .cloth::before { opacity: 0; }
+#cloths[data-picked] .cloth-tag { display: none; }
+.cloth-stage { position: absolute; inset: 0; overflow: auto; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: clamp(0.7rem, 2.2dvh, 1.3rem); padding: calc(1rem + env(safe-area-inset-top)) 0.8rem calc(1rem + env(safe-area-inset-bottom)); text-align: center; animation: stage-in 0.3s 0.34s both; }
+@keyframes stage-in { from { opacity: 0; } }
+.cloth-scene { flex-shrink: 0; width: min(100%, 58rem, calc((100dvh - 21rem) * 1.515)); min-width: min(100%, 16rem); }
+.cloth-words { max-width: 36rem; font-size: 1.125rem; line-height: 1.5; }
+.cloth-welcome { font: 700 clamp(1.9rem, 5dvh, 2.9rem)/1.3 "Anek", system-ui, sans-serif; }
+.cloth-swatches { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-top: 0.4rem; }
+.cloth-swatches button { min-width: 3.9rem; min-height: 2.75rem; padding: 0 0.7rem; border: 2px dashed #fffaf08c; border-radius: 0.5rem; font-weight: 600; font-size: 1rem; }
+.cloth-swatches button[aria-pressed="true"] { border: 2px solid #fffaf0; }
+@media (min-width: 1024px) {
+  .cloth-tag { position: absolute; z-index: 2; left: 50%; top: 0; translate: -50% 0; gap: 1.2rem; padding: 1.4rem 2.2rem 1.5rem; border-radius: 0 0 0.9rem 0.9rem; box-shadow: 0 10px 26px #0005; outline: 3px dashed #a8472c66; outline-offset: -10px; }
+  .cloth-tag h2 { font-size: 1.45rem; }
+  .cloth-row { flex-direction: row; }
+  .cloth:hover, .cloth:focus-visible { flex-grow: 1.35; }
+  .cloth + .cloth::before { inset: 0 auto 0 2px; width: 4px; height: auto; --s: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='17'%3E%3Crect y='1' width='3' height='11' rx='1.5'/%3E%3C/svg%3E"); -webkit-mask: var(--s) repeat-y; mask: var(--s) repeat-y; }
+  .cloth-face { flex-direction: column; gap: 0.6rem; top: 57%; }
+  .cloth-emblem { display: block; margin-top: 1.4rem; }
+  .cloth-emblem canvas { width: min(13vw, 32dvh); }
+  .cloth-face canvas { width: min(16.5vw, 20rem); }
+  .cloth-sub { width: auto; text-align: center; font-size: 1.25rem; }
+}
+
+/* The age question, see src/components/intro/AgeStep.tsx. Each cloth gives it its own evening sky. */
+:root { --age-from: #e9b8b3; --age-to: #e9ebe9; --age-a: #a8323d; --age-b: #147d72; --age-c: #c07a12; }
+html[data-theme="sand"] { --age-from: #f0cf9d; --age-to: #eceae6; --age-a: #b0541f; --age-b: #3f5ea6; --age-c: #9a6d12; }
+html[data-theme="aurora"] { --age-from: #b9c4f0; --age-to: #dceff2; --age-a: #5747a6; --age-b: #1d6fa0; --age-c: #0f7d8c; }
+html[data-theme="deccan"] { --age-from: #ecb596; --age-to: #ece7dc; --age-a: #8a3b26; --age-b: #56643f; --age-c: #a86a14; }
+html[data-theme="mist"] { --age-from: #b4cddb; --age-to: #ece6ec; --age-a: #7d4a72; --age-b: #24607f; --age-c: #8a6a20; }
+#cloths[data-stage="age"] { color: var(--foreground); background: linear-gradient(112deg, var(--age-from), color-mix(in oklab, var(--age-from) 42%, var(--age-to)) 46%, var(--age-to) 88%); }
+.age { position: relative; display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.age-rings { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.6; -webkit-mask: linear-gradient(90deg, #0004 86%, #000); mask: linear-gradient(90deg, #0004 86%, #000); }
+.age-rings circle { fill: none; stroke-width: 4; stroke-linecap: round; stroke: var(--age-a); }
+.age-rings [data-tone="1"] { stroke: var(--age-b); }
+.age-rings [data-tone="2"] { stroke: var(--age-c); }
+.age-scroll { position: relative; flex: 1; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; }
+.age-page { display: grid; grid-template-columns: minmax(0, 1fr); overflow-wrap: break-word; gap: 1.3rem; max-width: 72rem; margin: 0 auto; padding: calc(1.2rem + env(safe-area-inset-top)) 1rem 1.5rem; }
+.age-top { display: flex; align-items: center; justify-content: space-between; min-height: 1.75rem; }
+.age-steps { display: flex; align-items: center; gap: 0.8rem; color: var(--age-a); font-weight: 700; }
+.age-steps .stitch { width: 3.4rem; }
+.age-skip { margin-left: auto; min-height: 2.75rem; padding: 0 0.4rem; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; }
+.age h2 { max-width: 19ch; margin-top: 0.3rem; font-size: clamp(2.1rem, 9vw, 2.7rem); line-height: 1.14; text-wrap: balance; outline: none; }
+.age-head > p { max-width: 38rem; margin-top: 0.7rem; font-size: 1.1rem; line-height: 1.5; }
+.age-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.85rem; align-content: start; }
+.age-item { animation: age-in 0.42s calc(var(--i) * 55ms) both cubic-bezier(0.2, 0.8, 0.3, 1); }
+@keyframes age-in { from { opacity: 0; translate: 0 14px; } }
+/* A white patch lying on a coloured one. The coloured edge grows when the patch is chosen. */
+.age-card { position: relative; display: flex; align-items: center; gap: 0.9rem; min-height: 6rem; padding: 0.85rem 0.8rem; border-radius: 1.1rem; background: #fff; color: #172825; cursor: pointer; box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--c) 38%, #fff), 4px 5px 0 color-mix(in oklab, var(--c) 30%, #fff); transition: translate 0.18s, box-shadow 0.18s; }
+.age-card[data-plain] { min-height: 4.2rem; }
+.age-card:hover { translate: 0 -2px; box-shadow: inset 0 0 0 2px var(--c), 4px 7px 0 color-mix(in oklab, var(--c) 42%, #fff); }
+.age-card[data-on] { background: color-mix(in oklab, var(--t) 45%, #fff); box-shadow: inset 0 0 0 3px var(--c), 5px 6px 0 var(--c); }
+.age-card:has(:focus-visible) { outline: 3px solid var(--foreground); outline-offset: 6px; }
+.age-mark { flex-shrink: 0; display: grid; place-items: center; width: 3.1rem; height: 3.1rem; border: 1.5px solid var(--c); border-radius: 0.7rem; color: var(--c); font: 700 1.2rem/1 "Anek", system-ui, sans-serif; background: repeating-linear-gradient(135deg, var(--t) 0 5px, color-mix(in oklab, var(--t) 82%, var(--c)) 5px 6.4px); }
+.age-card[data-on] .age-mark { background: var(--c); color: #fff; }
+.age-words { flex: 1; min-width: 0; }
+.age-name { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.7rem; }
+.age-name strong { font: 700 1.4rem/1.25 "Anek", system-ui, sans-serif; }
+.age-range { color: var(--c); font-weight: 700; font-size: 1.05rem; }
+.age-line { display: block; margin-top: 0.1rem; color: #44524f; font-size: 1rem; line-height: 1.42; }
+.age-art { position: absolute; right: 0.7rem; top: 0.55rem; width: 2.9rem; }
+.age-go { position: absolute; right: 0.75rem; bottom: 0.7rem; color: var(--c); transition: translate 0.18s; }
+.age-go svg { width: 1.35rem; height: 1.35rem; }
+.age-card:hover .age-go { translate: 4px 0; }
+.age-card[data-on] .age-go { translate: 0; display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--c); color: #fff; }
+.age-card[data-on] .age-go svg { width: 1.05rem; height: 1.05rem; }
+.age-words { padding-right: 3.1rem; }
+.age-note { margin: 0.75rem 0.4rem 0.3rem; padding-left: 0.9rem; border-left: 4px solid var(--age-a); font-size: 1.05rem; line-height: 1.45; }
+.age-bigger { display: inline-flex; align-items: center; gap: 0.7rem; min-height: 2.9rem; margin-top: 0.2rem; font-size: 1.15rem; font-weight: 700; }
+.age-tick { display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border: 2px solid currentColor; border-radius: 0.4rem; }
+.age-tick[data-on] { background: var(--marigold); color: #172825; }
+.age-tick svg { width: 1.1rem; height: 1.1rem; }
+.age-peek { display: none; }
+.age-privacy { font-size: 1rem; }
+.age-foot { position: relative; border-top: 1px solid color-mix(in oklab, var(--foreground) 14%, transparent); background: var(--card); padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom)); }
+.age-foot > div { display: flex; justify-content: flex-end; gap: 0.8rem; max-width: 68rem; margin: 0 auto; }
+.age-foot .btn-saffron { flex: 1; }
+.age-back { min-height: 3rem; padding: 0 1.1rem; border: 1.5px solid var(--input); border-radius: 0.5rem; font-weight: 700; }
+.age-missing { max-width: 68rem; margin: 0 auto 0.6rem; color: var(--destructive); font-weight: 600; }
+.age-ready { position: fixed; z-index: 80; left: 50%; bottom: calc(6rem + env(safe-area-inset-bottom)); translate: -50% 0; width: max-content; max-width: 90vw; padding: 0.8rem 1.4rem; border-radius: 0.7rem; background: var(--foreground); color: var(--background); font-weight: 700; pointer-events: none; animation: age-in 0.3s; }
+/* Extra large words on a narrow phone: the words need the room more than the number does. */
+@media (max-width: 399px) { html[data-big-text="xl"] :is(.age-mark, main .band-art) { display: none; } html[data-big-text="xl"] .for-you li:not(:first-child) .for-you-art { width: 4rem; } }
+@media (min-width: 640px) {
+  .age-art { position: static; flex-shrink: 0; width: 3.6rem; }
+  .age-go { position: static; flex-shrink: 0; width: 1.7rem; }
+  .age-words { padding-right: 0; }
+  .age-card { padding: 0.7rem 1.3rem 0.7rem 1.1rem; gap: 1.2rem; }
+  .age-mark { width: 3.7rem; height: 3.7rem; font-size: 1.45rem; }
+  .age-foot .btn-saffron { flex: none; min-width: 13rem; }
+}
+@media (min-width: 1024px) {
+  .age-foot { padding-inline: 2rem; }
+  .age-rings { -webkit-mask: linear-gradient(90deg, #000 11%, #0002 13% 78%, #000 84%); mask: linear-gradient(90deg, #000 11%, #0002 13% 78%, #000 84%); }
+  .age-page { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 1.5rem 3.2rem; padding: 1.4rem 2rem 1.6rem; }
+  .age-head, .age-privacy { grid-column: 1 / -1; }
+  .age h2 { max-width: none; font-size: clamp(2.7rem, 4.4vw, 3.7rem); line-height: 1.1; }
+  .age-head > p { max-width: none; }
+  .age-cards { gap: 0.75rem; }
+  .age-card { min-height: 5.2rem; padding-block: 0.55rem; }
+  .age-card[data-plain] { min-height: 4.4rem; }
+  .age-note { display: none; }
+  .age-peek { display: block; }
+  .age-cloth { position: sticky; top: 1rem; display: flex; flex-direction: column; min-height: 33rem; padding: 1.4rem 1.7rem 1.6rem; border-radius: 0.5rem; background: var(--structure); color: var(--structure-foreground); outline: 2px dashed color-mix(in oklab, var(--marigold) 75%, transparent); outline-offset: -11px; box-shadow: 0 18px 34px rgb(20 30 40 / 0.22); }
+  .age-cloth[data-empty] { justify-content: center; text-align: center; }
+  .age-scene { width: 100%; margin-bottom: 0.4rem; }
+  .age-first { color: var(--marigold); font-weight: 600; }
+  .age-lead-topic { font: 700 1.75rem/1.25 "Anek", system-ui, sans-serif; }
+  .age-cloth ol { margin: 0.8rem 0 0.5rem; }
+  .age-cloth li { padding: 0.45rem 0; border-top: 2px dashed rgb(255 255 255 / 0.28); font-size: 1.1rem; font-weight: 600; }
+  .age-all { margin-top: auto; padding-top: 0.6rem; font-size: 1rem; }
+}
+html[data-calm] .age-item, html[data-calm] .age-ready { animation: none; }
+
+/* Start here, see src/components/home/ForYou.tsx. One large patch and three smaller ones, sewn edge to edge. */
+.for-you { display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; }
+.for-you-patch { position: relative; display: flex; align-items: center; gap: 0.9rem; height: 100%; padding: 1.15rem 1.1rem; color: #fffaf0; outline: 2px dashed rgb(255 240 210 / 0.5); outline-offset: -8px; transition: outline-color 0.15s; }
+.for-you-patch:hover { outline-color: var(--marigold); }
+.for-you-patch:focus-visible { outline: 4px solid var(--marigold); outline-offset: -8px; }
+.for-you-art { width: 5.6rem; flex-shrink: 0; }
+.for-you-words { flex: 1; min-width: 0; overflow-wrap: break-word; }
+.for-you-name { display: block; font: 700 1.3rem/1.28 "Anek", system-ui, sans-serif; }
+.for-you-line { display: none; font-size: 1.05rem; line-height: 1.45; }
+.for-you li:first-child .for-you-patch { flex-wrap: wrap; }
+.for-you li:first-child .for-you-art { width: min(100%, 17rem); margin: 0 auto; }
+.for-you li:first-child .for-you-words { flex-basis: 70%; }
+.for-you li:first-child .for-you-name { font-size: 1.75rem; }
+.for-you li:first-child .for-you-line { display: block; margin-top: 0.3rem; }
+@media (min-width: 640px) { .for-you-line { display: block; margin-top: 0.2rem; } }
+@media (min-width: 1024px) {
+  .for-you { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-rows: repeat(3, 1fr); }
+  .for-you li:first-child { grid-row: 1 / -1; }
+  .for-you li:first-child .for-you-patch { align-content: space-between; padding: 2.2rem; }
+  .for-you li:first-child .for-you-art { width: 100%; }
+  .for-you li:first-child .for-you-name { font-size: 2.5rem; line-height: 1.15; }
+  .for-you li:first-child .for-you-line { font-size: 1.25rem; }
+  .for-you li:not(:first-child) .for-you-patch { padding: 1.4rem 1.8rem; gap: 1.6rem; }
+  .for-you li:not(:first-child) .for-you-art { width: 9.5rem; }
+  .for-you li:not(:first-child) .for-you-name { font-size: 1.65rem; }
+}
+
+/* The menu, see src/components/NavArt.tsx. Flags hang from a thread; the open page's flag hangs lower. */
+.toran { position: relative; align-self: stretch; gap: 5px; }
+.toran::before { content: ""; position: absolute; z-index: 2; inset: 0 -14px auto; height: 5px; border-radius: 3px; background: repeating-linear-gradient(115deg, #c98612 0 5px, #ffc24d 5px 10px); }
+.toran-flag { position: relative; display: flex; flex-direction: column; align-items: center; gap: 1px; min-width: 4.7rem; height: 5.4rem; padding: 8px 13px 0; color: #fffaf0; font-size: 0.82rem; font-weight: 700; line-height: 1.2; text-align: center; white-space: nowrap; transform-origin: 50% 0; filter: drop-shadow(0 3px 3px rgb(0 0 0 / 0.28)); transition: height 0.28s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.toran-flag > :not(.toran-cloth) { position: relative; }
+.toran-cloth { position: absolute; inset: 0; width: 100%; height: 100%; }
+.toran-picture { width: 2.3rem; height: 2.3rem; flex-shrink: 0; transition: scale 0.2s; }
+.toran-flag:hover, .toran-flag:focus-visible { height: 5.9rem; animation: toran-swing 0.95s ease-out; }
+.toran-flag:hover .toran-picture { scale: 1.12; }
+.toran-flag[aria-current] { height: 6.6rem; padding-top: 13px; }
+.toran-flag[aria-current] .toran-picture { width: 2.65rem; height: 2.65rem; }
+.toran-flag:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+@keyframes toran-swing { 20% { transform: rotate(4.5deg); } 45% { transform: rotate(-3.2deg); } 70% { transform: rotate(1.7deg); } 88% { transform: rotate(-0.7deg); } }
+html[data-calm] .toran-flag { animation: none; }
+@media (min-width: 1280px) { .toran { gap: 8px; } .toran-flag { min-width: 6.4rem; padding-inline: 17px; font-size: 0.96rem; } }
+/* Phones: the same pictures as small sewn patches. The open page's patch is lifted out of the bar. */
+.patch-tab { display: block; width: 2.15rem; height: 2.15rem; padding: 0.24rem; border-radius: 0.6rem; outline: 1.5px dashed #ffe3ab; outline-offset: -3.5px; transition: translate 0.25s cubic-bezier(0.3, 1.6, 0.5, 1), scale 0.25s cubic-bezier(0.3, 1.6, 0.5, 1); }
+html[data-big-text="xl"] .patch-tab { width: 1.7rem; height: 1.7rem; }
+.patch-tab[data-on] { translate: 0 -0.62rem; scale: 1.32; box-shadow: 0 3px 7px rgb(0 0 0 / 0.32); }

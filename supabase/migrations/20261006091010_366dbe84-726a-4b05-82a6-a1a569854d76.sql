@@ -1,0 +1,37 @@
+CREATE TYPE public.app_role AS ENUM ('admin','user');
+CREATE TABLE public.user_roles (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid NOT NULL, role public.app_role NOT NULL, UNIQUE(user_id,role));
+GRANT SELECT ON public.user_roles TO authenticated; GRANT ALL ON public.user_roles TO service_role;
+ALTER TABLE public.user_roles ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Read own permissions" ON public.user_roles FOR SELECT TO authenticated USING(user_id=auth.uid());
+CREATE FUNCTION public.has_role(_user_id uuid,_role public.app_role) RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path=public AS $$ SELECT EXISTS(SELECT 1 FROM public.user_roles WHERE user_id=_user_id AND role=_role) $$;
+REVOKE ALL ON FUNCTION public.has_role(uuid,public.app_role) FROM PUBLIC; GRANT EXECUTE ON FUNCTION public.has_role(uuid,public.app_role) TO authenticated;
+CREATE TABLE public.profiles (id uuid PRIMARY KEY, display_name text NOT NULL DEFAULT '' CHECK(length(display_name)<=100), avatar_url text NOT NULL DEFAULT '' CHECK(length(avatar_url)<=500), created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT,INSERT,UPDATE ON public.profiles TO authenticated; GRANT ALL ON public.profiles TO service_role;
+ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Own profile" ON public.profiles FOR ALL TO authenticated USING(id=auth.uid()) WITH CHECK(id=auth.uid());
+CREATE TABLE public.scam_reports (id uuid PRIMARY KEY, category text NOT NULL CHECK(category IN ('upi','bank','scheme','online','other')), description text NOT NULL CHECK(length(description) BETWEEN 20 AND 5000), incident_date date, amount_lost numeric CHECK(amount_lost>=0), suspect_details text NOT NULL DEFAULT '' CHECK(length(suspect_details)<=500), contact text NOT NULL DEFAULT '' CHECK(length(contact)<=200), consent boolean NOT NULL CHECK(consent), status text NOT NULL DEFAULT 'new' CHECK(status IN ('new','reviewing','actioned','closed')), action_notes text NOT NULL DEFAULT '' CHECK(length(action_notes)<=5000), created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT,UPDATE,DELETE ON public.scam_reports TO authenticated; GRANT ALL ON public.scam_reports TO service_role;
+ALTER TABLE public.scam_reports ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Administrator reports" ON public.scam_reports FOR ALL TO authenticated USING(public.has_role(auth.uid(),'admin')) WITH CHECK(public.has_role(auth.uid(),'admin'));
+CREATE TABLE public.report_submission_limits (fingerprint text PRIMARY KEY, window_start timestamptz NOT NULL, attempts integer NOT NULL);
+GRANT ALL ON public.report_submission_limits TO service_role;
+ALTER TABLE public.report_submission_limits ENABLE ROW LEVEL SECURITY;
+CREATE FUNCTION public.submit_scam_report(p_id uuid,p_fingerprint text,p_category text,p_description text,p_incident_date date,p_amount_lost numeric,p_suspect_details text,p_contact text) RETURNS uuid LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$
+DECLARE n integer;
+BEGIN
+ IF EXISTS(SELECT 1 FROM public.scam_reports WHERE id=p_id) THEN RETURN p_id; END IF;
+ INSERT INTO public.report_submission_limits VALUES(p_fingerprint,now(),1) ON CONFLICT(fingerprint) DO UPDATE SET attempts=CASE WHEN report_submission_limits.window_start < now()-interval '1 hour' THEN 1 ELSE report_submission_limits.attempts+1 END,window_start=CASE WHEN report_submission_limits.window_start < now()-interval '1 hour' THEN now() ELSE report_submission_limits.window_start END RETURNING attempts INTO n;
+ IF n>5 THEN RAISE EXCEPTION 'Report limit reached'; END IF;
+ INSERT INTO public.scam_reports(id,category,description,incident_date,amount_lost,suspect_details,contact,consent) VALUES(p_id,p_category,p_description,p_incident_date,p_amount_lost,p_suspect_details,p_contact,true);
+ RETURN p_id;
+END $$;
+REVOKE ALL ON FUNCTION public.submit_scam_report(uuid,text,text,text,date,numeric,text,text) FROM PUBLIC,anon,authenticated; GRANT EXECUTE ON FUNCTION public.submit_scam_report(uuid,text,text,text,date,numeric,text,text) TO service_role;
+CREATE TABLE public.workshop_materials (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), title text NOT NULL CHECK(length(title) BETWEEN 1 AND 150), description text NOT NULL DEFAULT '' CHECK(length(description)<=1000), kind text NOT NULL CHECK(kind IN ('slides','handout')), language text NOT NULL CHECK(language IN ('en','hi','bn')), lesson_id text NOT NULL DEFAULT '', file_path text NOT NULL UNIQUE, file_name text NOT NULL, file_size integer NOT NULL CHECK(file_size BETWEEN 1 AND 20971520), published boolean NOT NULL DEFAULT false, created_by uuid NOT NULL, created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT ON public.workshop_materials TO anon; GRANT SELECT,INSERT,UPDATE,DELETE ON public.workshop_materials TO authenticated; GRANT ALL ON public.workshop_materials TO service_role;
+ALTER TABLE public.workshop_materials ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Published library" ON public.workshop_materials FOR SELECT TO anon,authenticated USING(published);
+CREATE POLICY "Administrator library" ON public.workshop_materials FOR ALL TO authenticated USING(public.has_role(auth.uid(),'admin')) WITH CHECK(public.has_role(auth.uid(),'admin'));
+CREATE FUNCTION public.touch_updated_at() RETURNS trigger LANGUAGE plpgsql SET search_path=public AS $$ BEGIN NEW.updated_at=now(); RETURN NEW; END $$;
+CREATE TRIGGER profiles_updated BEFORE UPDATE ON public.profiles FOR EACH ROW EXECUTE FUNCTION public.touch_updated_at();
+CREATE TRIGGER reports_updated BEFORE UPDATE ON public.scam_reports FOR EACH ROW EXECUTE FUNCTION public.touch_updated_at();
+CREATE TRIGGER materials_updated BEFORE UPDATE ON public.workshop_materials FOR EACH ROW EXECUTE FUNCTION public.touch_updated_at();

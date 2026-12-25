@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1791393781141,
+      "tag": "0000_workshop_registration",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795241453269,
+      "tag": "0001_remove_public_workshop_file_read",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795777065278,
+      "tag": "0002_apply_schemes_applications_help",
+      "breakpoints": true
+    }
+  ]
+}

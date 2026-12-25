@@ -1,0 +1,11 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.arthasahayak.twa",
+    "sha256_cert_fingerprints": [
+      "3E:48:0A:4F:D3:3C:E0:96:CF:FA:88:41:B3:A0:B3:32:2A:49:44:3D:BE:90:30:AB:8F:30:17:38:06:90:BF:8F",
+      "32:44:54:48:32:A6:1B:26:A0:8D:8F:05:F6:C9:C5:D5:45:06:46:25:43:91:A5:84:8A:3D:25:69:77:56:A2:9E"
+    ]
+  }
+}]

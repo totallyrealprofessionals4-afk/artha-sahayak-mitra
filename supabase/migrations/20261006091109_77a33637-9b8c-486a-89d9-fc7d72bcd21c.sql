@@ -1,0 +1,2 @@
+CREATE POLICY "Workshop admin files" ON storage.objects FOR ALL TO authenticated USING(bucket_id='workshop-library' AND public.has_role(auth.uid(),'admin')) WITH CHECK(bucket_id='workshop-library' AND public.has_role(auth.uid(),'admin'));
+CREATE POLICY "Published workshop files" ON storage.objects FOR SELECT TO anon,authenticated USING(bucket_id='workshop-library' AND EXISTS(SELECT 1 FROM public.workshop_materials m WHERE m.file_path=name AND m.published));

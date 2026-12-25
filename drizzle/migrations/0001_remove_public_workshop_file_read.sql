@@ -1,0 +1,1 @@
+DROP POLICY IF EXISTS "Published workshop files" ON storage.objects;

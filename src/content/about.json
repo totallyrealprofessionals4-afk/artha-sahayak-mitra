@@ -1,0 +1,140 @@
+{
+  "contactEmail": "krishay@chemicolour.net",
+  "languages": {
+    "en": {
+      "about": "About Artha Sahayak",
+      "missionTitle": "Smart Money, Safe Money",
+      "mission": "Simple money skills. Safer choices. Support that stays with you.",
+      "missionBody": "Artha Sahayak is the free digital companion to Smart Money, Safe Money workshops in West Bengal. It brings saving, digital payment safety and trusted scheme guidance to women, teenagers and senior citizens in English, Hindi and Bengali.",
+      "anchor": "Meet the founder",
+      "founderTitle": "Meet the Founder",
+      "teamTitle": "Meet the Team",
+      "teamSubtitle": "A student-led team of volunteers from schools across Kolkata.",
+      "name": "Krishay Kajaria",
+      "role": "Founder, Smart Money, Safe Money & Artha Sahayak",
+      "location": "Kolkata, West Bengal",
+      "blocks": [
+        {
+          "heading": "What inspired me",
+          "paragraphs": [
+            "I've seen people around me work incredibly hard for very little: the staff who help in our home, the roadside workers, the daily wage workers I pass every day. Even with all that effort, so many of them were still struggling to make ends meet. Money seemed to be something that happened to them, not something they had the tools to plan, protect, or grow.",
+            "They weren't lacking effort or intelligence. They were lacking information, and someone to explain it in simple words: how to save safely, how to use digital payments without being cheated, and which government schemes were meant for them.",
+            "That stayed with me. I wanted to do something about it, so that hard work could finally turn into a more secure life. That's how Smart Money, Safe Money, and then Artha Sahayak, began."
+          ]
+        },
+        {
+          "heading": "Why now",
+          "paragraphs": [
+            "Money is moving to phones. UPI, digital payments, and government benefits that go straight into bank accounts are making life easier, but they've also made scams more common, and many people have never been taught how to stay safe. At the same time, schemes meant to support families often go unclaimed because people don't know they exist, or are asked to pay agents for something that is free. The gap between what's available and who knows about it is wide right now, and it's one I could help close."
+          ]
+        },
+        {
+          "heading": "Why I focus on people with limited means",
+          "paragraphs": [
+            "A scam or a missed scheme costs a wealthy household very little. For a family living on a tight budget, it can cost a month of food, school fees, or a medical bill. The people who have the least room for error have also usually had the least access to financial education. That's why Smart Money, Safe Money is free, in local languages, and built around women, teenagers, and senior citizens."
+          ]
+        }
+      ],
+      "helpTitle": "How it helps",
+      "help": [
+        "Free workshops with NGOs: practical saving, UPI safety, and scam awareness",
+        "A free AI companion in English, Hindi, and Bengali, with voice support",
+        "Clear guidance on which government schemes people may qualify for and how to apply through official channels, never through paid agents",
+        "Help that continues after the workshop ends"
+      ],
+      "signoff": "This is just the beginning. If you run an NGO, or know a community that could use this, I'd love to hear from you.",
+      "signature": "— Krishay",
+      "invite": "Invite us to your community"
+    },
+    "hi": {
+      "about": "अर्थ सहायक के बारे में",
+      "missionTitle": "Smart Money, Safe Money",
+      "mission": "पैसे की सरल समझ। सुरक्षित फैसले। साथ जो बना रहे।",
+      "missionBody": "अर्थ सहायक पश्चिम बंगाल की Smart Money, Safe Money कार्यशालाओं का मुफ्त डिजिटल साथी है। यह महिलाओं, किशोरों और बुज़ुर्गों को अंग्रेज़ी, हिंदी और बंगाली में बचत, सुरक्षित डिजिटल भुगतान और सरकारी योजनाओं की भरोसेमंद जानकारी देता है।",
+      "anchor": "संस्थापक से मिलें",
+      "founderTitle": "संस्थापक से मिलें",
+      "teamTitle": "टीम से मिलें",
+      "teamSubtitle": "कोलकाता के विभिन्न स्कूलों के स्वयंसेवी छात्रों की टीम।",
+      "name": "कृषय कजारिया",
+      "role": "संस्थापक, Smart Money, Safe Money और अर्थ सहायक",
+      "location": "कोलकाता, पश्चिम बंगाल",
+      "blocks": [
+        {
+          "heading": "मुझे प्रेरणा कहाँ से मिली",
+          "paragraphs": [
+            "मैंने अपने आसपास लोगों को बहुत कम कमाई के लिए बहुत मेहनत करते देखा है। हमारे घर में मदद करने वाले लोग, सड़क किनारे काम करने वाले लोग और वे दिहाड़ी मज़दूर, जिन्हें मैं हर दिन आते-जाते देखता हूँ। इतनी मेहनत के बाद भी कई लोग घर का खर्च चलाने के लिए जूझ रहे थे। लगता था कि पैसे से जुड़ी बातें उनके साथ बस हो रही हैं। उनके पास पैसे की योजना बनाने, उसे सुरक्षित रखने या बढ़ाने के लिए ज़रूरी समझ और साधन नहीं थे।",
+            "उनमें मेहनत या समझ की कमी नहीं थी। कमी थी जानकारी की, और किसी ऐसे व्यक्ति की जो सरल शब्दों में समझाए। सुरक्षित बचत कैसे करें। डिजिटल भुगतान में धोखे से कैसे बचें। कौन-सी सरकारी योजनाएँ उनके लिए हैं।",
+            "यह बात मेरे मन में रह गई। मैं कुछ करना चाहता था, ताकि उनकी मेहनत उन्हें एक ज़्यादा सुरक्षित जीवन दे सके। इसी सोच से Smart Money, Safe Money शुरू हुआ, और फिर अर्थ सहायक।"
+          ]
+        },
+        {
+          "heading": "अभी क्यों",
+          "paragraphs": [
+            "पैसे का लेन-देन अब फोन पर हो रहा है। UPI, डिजिटल भुगतान और सीधे बैंक खाते में आने वाले सरकारी लाभ से जीवन आसान हुआ है। लेकिन धोखाधड़ी भी बढ़ी है। बहुत-से लोगों को कभी बताया ही नहीं गया कि सुरक्षित कैसे रहें। दूसरी ओर, परिवारों की मदद के लिए बनी योजनाओं का लाभ अक्सर नहीं लिया जाता। लोगों को उनके बारे में पता नहीं होता, या मुफ्त काम के लिए एजेंट पैसे माँगते हैं। आज उपलब्ध मदद और उसकी जानकारी रखने वाले लोगों के बीच बड़ा अंतर है। मुझे लगा कि मैं इस अंतर को कम करने में मदद कर सकता हूँ।"
+          ]
+        },
+        {
+          "heading": "मैं सीमित साधनों वाले लोगों पर ध्यान क्यों देता हूँ",
+          "paragraphs": [
+            "किसी संपन्न परिवार के लिए एक धोखा या किसी योजना का लाभ छूट जाना शायद छोटा नुकसान हो। तंग बजट में जी रहे परिवार के लिए वही नुकसान महीने भर का राशन, स्कूल की फीस या इलाज का खर्च हो सकता है। जिनके पास गलती की गुंजाइश सबसे कम है, उन्हें आम तौर पर पैसे सँभालना सीखने के मौके भी सबसे कम मिले हैं। इसीलिए Smart Money, Safe Money मुफ्त है, स्थानीय भाषाओं में है और महिलाओं, किशोरों और बुज़ुर्गों को ध्यान में रखकर बनाया गया है।"
+          ]
+        }
+      ],
+      "helpTitle": "इससे कैसे मदद मिलती है",
+      "help": [
+        "सामाजिक संस्थाओं (NGO) के साथ मुफ्त कार्यशालाएँ: रोज़मर्रा की बचत, UPI का सुरक्षित इस्तेमाल और धोखाधड़ी की पहचान",
+        "अंग्रेज़ी, हिंदी और बंगाली में मुफ्त AI साथी, जिससे बोलकर भी बात कर सकते हैं",
+        "किन सरकारी योजनाओं के लिए पात्र हो सकते हैं और आधिकारिक माध्यम से आवेदन कैसे करें, इसकी साफ जानकारी। पैसे लेने वाले एजेंटों के ज़रिए कभी नहीं",
+        "कार्यशाला खत्म होने के बाद भी मदद जारी रहती है"
+      ],
+      "signoff": "यह तो बस शुरुआत है। अगर आप कोई सामाजिक संस्था चलाते हैं, या ऐसे किसी समुदाय को जानते हैं जिसे इससे मदद मिल सकती है, तो मैं आपसे बात करना चाहूँगा।",
+      "signature": "— कृषय",
+      "invite": "हमें अपने समुदाय में बुलाएँ"
+    },
+    "bn": {
+      "about": "অর্থ সহায়ক সম্পর্কে",
+      "missionTitle": "Smart Money, Safe Money",
+      "mission": "টাকার সহজ পাঠ। নিরাপদ সিদ্ধান্ত। পাশে থাকার অঙ্গীকার।",
+      "missionBody": "পশ্চিমবঙ্গের Smart Money, Safe Money কর্মশালার বিনামূল্যের ডিজিটাল সঙ্গী অর্থ সহায়ক। মহিলা, কিশোর-কিশোরী ও প্রবীণদের জন্য এখানে বাংলা, হিন্দি ও ইংরেজিতে সঞ্চয়, নিরাপদ ডিজিটাল লেনদেন এবং সরকারি প্রকল্পের নির্ভরযোগ্য তথ্য পাওয়া যায়।",
+      "anchor": "প্রতিষ্ঠাতার সঙ্গে পরিচয়",
+      "founderTitle": "প্রতিষ্ঠাতার সঙ্গে পরিচয়",
+      "teamTitle": "টিমের সঙ্গে পরিচয়",
+      "teamSubtitle": "কলকাতার বিভিন্ন স্কুলের শিক্ষার্থীদের নিয়ে গঠিত স্বেচ্ছাসেবক দল।",
+      "name": "কৃষয় কাজারিয়া",
+      "role": "প্রতিষ্ঠাতা, Smart Money, Safe Money ও অর্থ সহায়ক",
+      "location": "কলকাতা, পশ্চিমবঙ্গ",
+      "blocks": [
+        {
+          "heading": "কী থেকে এই ভাবনার শুরু",
+          "paragraphs": [
+            "আমার চারপাশে অনেক মানুষকে খুব সামান্য আয়ের জন্য প্রচণ্ড পরিশ্রম করতে দেখেছি। আমাদের বাড়িতে যাঁরা কাজে সাহায্য করেন, রাস্তার ধারে যাঁরা কাজ করেন, আর যে দিনমজুরদের রোজ যাওয়া-আসার পথে দেখি। এত পরিশ্রমের পরেও তাঁদের অনেকের সংসারের খরচ চালাতে কষ্ট হচ্ছিল। মনে হত, টাকার ব্যাপারে যা ঘটছে, তাঁরা শুধু তার সঙ্গে মানিয়ে নিচ্ছেন। টাকা নিয়ে পরিকল্পনা করা, নিরাপদে রাখা বা বাড়ানোর জন্য দরকারি জানা-বোঝা ও উপায় তাঁদের হাতে ছিল না।",
+            "তাঁদের চেষ্টার বা বুদ্ধির অভাব ছিল না। অভাব ছিল তথ্যের। আর এমন কাউকে দরকার ছিল, যিনি সহজ ভাষায় বুঝিয়ে দেবেন। কীভাবে নিরাপদে সঞ্চয় করতে হয়। ডিজিটাল লেনদেনে কীভাবে ঠকতে হয় না। কোন সরকারি প্রকল্প তাঁদের জন্য।",
+            "কথাটা আমার মনে থেকে গিয়েছিল। আমি কিছু করতে চেয়েছিলাম, যাতে এত পরিশ্রমের ফল একটু বেশি নিরাপদ জীবন হয়। এভাবেই Smart Money, Safe Money শুরু হয়, আর তার পরে অর্থ সহায়ক।"
+          ]
+        },
+        {
+          "heading": "এখনই কেন",
+          "paragraphs": [
+            "টাকার লেনদেন এখন ফোনে চলে আসছে। UPI, ডিজিটাল পেমেন্ট আর সরাসরি ব্যাঙ্ক অ্যাকাউন্টে আসা সরকারি সাহায্য জীবন সহজ করছে। কিন্তু প্রতারণাও বেড়েছে। অনেক মানুষকে কখনও শেখানোই হয়নি, কীভাবে নিরাপদ থাকতে হয়। আবার পরিবারকে সাহায্য করার জন্য থাকা অনেক প্রকল্পের সুবিধা নেওয়া হয় না। মানুষ সেগুলোর কথা জানেন না, অথবা যে কাজ বিনামূল্যে হওয়ার কথা, তার জন্য দালাল টাকা চায়। কী সাহায্য পাওয়া যায় আর কারা সেই সাহায্যের কথা জানেন—এই দুটোর মধ্যে এখন অনেক ফারাক। আমি মনে করেছি, এই ফারাক কমাতে সাহায্য করতে পারি।"
+          ]
+        },
+        {
+          "heading": "সীমিত আয়ের মানুষদের দিকে নজর দিই কেন",
+          "paragraphs": [
+            "সচ্ছল পরিবারের কাছে একবার ঠকে যাওয়া বা কোনও প্রকল্পের সুবিধা না পাওয়া হয়তো সামান্য ক্ষতি। কিন্তু টানাটানির সংসারে সেটাই এক মাসের খাবার, স্কুলের ফি বা চিকিৎসার খরচ হয়ে দাঁড়াতে পারে। যাঁদের ভুল করার সুযোগ সবচেয়ে কম, সাধারণত তাঁরাই টাকা সামলানো শেখার সুযোগ সবচেয়ে কম পেয়েছেন। তাই Smart Money, Safe Money বিনামূল্যে, স্থানীয় ভাষায় এবং মহিলা, কিশোর-কিশোরী ও প্রবীণদের কথা ভেবে তৈরি।"
+          ]
+        }
+      ],
+      "helpTitle": "যেভাবে পাশে থাকে",
+      "help": [
+        "সামাজিক সংস্থার (NGO) সঙ্গে বিনামূল্যের কর্মশালা: দৈনন্দিন সঞ্চয়, UPI-তে নিরাপত্তা ও প্রতারণা সম্পর্কে সচেতনতা",
+        "বাংলা, হিন্দি ও ইংরেজিতে বিনামূল্যের AI সঙ্গী, যার সঙ্গে বলেও কথা বলা যায়",
+        "কোন সরকারি প্রকল্পের জন্য যোগ্য হতে পারেন এবং সরকারি মাধ্যমে কীভাবে আবেদন করবেন, তার স্পষ্ট তথ্য। টাকা নেওয়া দালালের মাধ্যমে কখনও নয়",
+        "কর্মশালা শেষ হওয়ার পরেও সাহায্য চলতে থাকে"
+      ],
+      "signoff": "এ তো সবে শুরু। আপনি যদি কোনও সামাজিক সংস্থা চালান, বা এমন কোনও সম্প্রদায়কে চেনেন যাদের এতে উপকার হতে পারে, তাহলে আপনার সঙ্গে কথা বলতে চাই।",
+      "signature": "— কৃষয়",
+      "invite": "আপনাদের এলাকায় আমাদের আমন্ত্রণ জানান"
+    }
+  }
+}
